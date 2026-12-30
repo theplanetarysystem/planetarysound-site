@@ -151,14 +151,14 @@ function fallback(pa){
   const host=pa?$('#speakers'):$('#players')
   host.replaceChildren(image)
   function show(id){
-    image.src=pa?'assets/stack/0.webp?v=ts3':'assets/'+id+'.webp?v=e03544b'
+    image.src=pa?'assets/stack/0.webp?v=mid584':'assets/'+id+'.webp?v=e03544b'
     image.alt=names[id]
     if(pa){
       $('.solo').hidden=true
       setButton(false)
       $('.separate').onclick=()=>{
         const expand=$('.separate').getAttribute('aria-pressed')!=='true'
-        image.src='assets/stack/'+(expand?60:0)+'.webp?v=ts3'
+        image.src='assets/stack/'+(expand?60:0)+'.webp?v=mid584'
         setButton(expand)
       }
       $('.reset').onclick=()=>show('pa')
@@ -184,7 +184,7 @@ async function inspect(id){
   $('.deck-tools').hidden=pa
   $('.tools').style.visibility='hidden'
   viewers[key]??=import('./assets/gear-viewer.js?v=e03544b').then(mod=>pa?
-    mod.create($('#speakers'),$('.separate'),$('.reset'),setButton,api,'assets/stack.glb?v=ts3'):
+    mod.create($('#speakers'),$('.separate'),$('.reset'),setButton,api,'assets/stack.glb?v=mid584'):
     mod.createBooth($('#players'))).catch(()=>fallback(pa))
   const result=await viewers[key]
   if(!dialog.open||ticket!==pending)return
