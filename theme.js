@@ -1,7 +1,6 @@
 // Apply the palette before the stylesheet loads, including on the confirmation page.
 ;(() => {
   const root = document.documentElement
-  const device = matchMedia('(prefers-color-scheme: dark)')
   const key = 'planetary-theme'
   const url = new URL(location.href)
   const known = value => value === 'dark' || value === 'light'
@@ -11,7 +10,7 @@
   }
 
   function apply() {
-    const dark = known(choice) ? choice === 'dark' : device.matches
+    const dark = choice !== 'light'
     root.dataset.theme = dark ? 'dark' : 'light'
     document.querySelector('meta[name="theme-color"]').content = dark ? '#080e19' : '#f3f5fa'
     const button = document.querySelector('.theme')
@@ -35,7 +34,6 @@
       }
     })
   })
-  device.addEventListener('change',() => { if (!known(choice)) apply() })
   window.addEventListener('storage',event => {
     if (event.key === key || event.key === null) {
       choice = event.newValue
