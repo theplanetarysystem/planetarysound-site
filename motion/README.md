@@ -25,3 +25,14 @@ Keep node_modules outside any public deployment. Font and Three.js license files
 ## Contact
 
 The original FormSubmit account, confirmation target and rental booking flow are retained. Submitting a valid form sends a real inquiry. The visual model illustrates cabinet construction. Interior angles and dimensions are estimates.
+
+## Rental booth
+
+The rental viewer shares the speaker controls and loads the three DJ units from assets/booth.glb. The unit origins define the left player, mixer and right player. The downloadable Blender scene has separate control objects. The GLB uses one named node per unit, and both decks share geometry. Export those three named nodes, then run these commands from motion/ with gltfpack 1.3, Three.js and esbuild available.
+
+```
+gltfpack -i booth.glb -o ../assets/booth.glb -cc -kn -km -vp 16 -vt 15 -vn 10
+npx esbuild booth.mjs --bundle --minify --format=esm --outfile=../assets/gear-viewer.js
+```
+
+Use the #dj-booth, #cdj-3000, #djm-a9 and #speakers-3d links to exercise the rental viewer. Verify the overhead and individual stills with WebGL disabled. The modeled controls illustrate the equipment. The displays show original sample graphics.

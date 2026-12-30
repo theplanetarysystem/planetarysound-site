@@ -18,12 +18,12 @@
   <link rel="apple-touch-icon" href="assets/logo.png" />
 
   <link rel="preload" href="assets/manrope.woff2?v=ts3" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/driver.webp?v=ts3" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/booth.webp?v=dj1" as="image" fetchpriority="high">
   <script src="theme.js?v=ts4"></script>
   <link rel="stylesheet" href="sound.css?v=ts3">
   <link rel="canonical" href="https://rental.planetarysound.com/">
-  <link rel="stylesheet" href="rental.css?v=r1">
-  <script type="module" src="rental.js?v=r1"></script>
+  <link rel="stylesheet" href="rental.css?v=dj1">
+  <script type="module" src="rental.js?v=dj1"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -47,14 +47,21 @@
   </header>
   <main>
     <section class="rental-hero">
-      <div class="stage-art" aria-hidden="true">
-        <canvas id="halo"></canvas>
-        <img src="assets/driver.webp?v=ts3" fetchpriority="high" width="1500" height="1580" alt="">
+      <div class="stage-art" data-product="booth">
+        <canvas id="halo" aria-hidden="true"></canvas>
+        <button class="hero-model" type="button" aria-label="View DJ booth in 3D">
+          <img class="booth-art" src="assets/booth.webp?v=dj1" fetchpriority="high" width="2500" height="1640" alt="Two Pioneer CDJ-3000s flanking a DJM-A9 mixer">
+          <img hidden class="pa-art" src="assets/driver.webp?v=ts3" loading="lazy" width="1500" height="1580" alt="Planetary midrange speakers">
+        </button>
+        <div class="switch hero-select" role="group" aria-label="Featured equipment">
+          <button type="button" data-hero="booth" aria-pressed="true">DJ booth</button>
+          <button type="button" data-hero="pa" aria-pressed="false">Speakers</button>
+        </div>
       </div>
       <div class="opening">
         <p class="tag"><svg><use href="#pulse"/></svg>Florida Gulf Coast</p>
         <h1>Sound &amp; DJ<br>rentals<span>.</span></h1>
-        <p class="lead">From a pair of decks to a full PA. We deliver, set up, tune the room and pack it all down.</p>
+        <p class="lead">Rent CDJ-3000s, a DJM-A9 mixer or a full PA. We handle setup, tuning and teardown.</p>
         <div class="actions">
           <a class="btn blue" href="#packages">See packages <svg><use href="#down"/></svg></a>
           <button class="btn glass view"><svg><use href="#cube"/></svg>View in 3D</button>
@@ -74,17 +81,17 @@
       </div>
       <div class="catalog">
         <article>
-          <div class="name"><h3>DJ booth</h3><p>Two Pioneer CDJ-3000 players and a DJM-A9 four-channel mixer. Includes cables and setup. Pair it with the sound system if you also need a PA.</p></div>
+          <div class="name"><h3>DJ booth</h3><p>Two Pioneer CDJ-3000 players and a DJM-A9 four-channel mixer. Includes cables and setup. Pair it with the sound system if you also need a PA.</p><button type="button" class="inspect" data-view="booth"><svg><use href="#cube"/></svg>Inspect DJ booth</button></div>
           <div class="cost"><s>$500</s><b>$250</b><small>/ night</small></div>
           <a class="card-cta btn glass" href="#book" data-choice="dj" data-package="DJ Booth" aria-label="Choose DJ booth">Select <svg><use href="#up-right"/></svg></a>
         </article>
         <article>
-          <div class="name"><h3>Sound system</h3><p>Full-range mains, subwoofers, monitor wedges, a mixer and cabling. Bring your own decks or instruments. We tune the PA to your venue.</p></div>
+          <div class="name"><h3>Sound system</h3><p>Full-range mains, subwoofers, monitor wedges, a mixer and cabling. Bring your own decks or instruments. We tune the PA to your venue.</p><button type="button" class="inspect" data-view="pa"><svg><use href="#cube"/></svg>Inspect speakers</button></div>
           <div class="cost"><s>$800</s><b>$400</b><small>/ night</small></div>
           <a class="card-cta btn glass" href="#book" data-choice="sound" data-package="Sound System" aria-label="Choose Sound system">Select <svg><use href="#up-right"/></svg></a>
         </article>
         <article>
-          <div class="name"><h3>Full PA + DJ booth</h3><p>The complete sound system plus two CDJ-3000 players and a DJM-A9 mixer. We deliver, connect and tune everything before you play.</p></div>
+          <div class="name"><h3>Full PA + DJ booth</h3><p>The complete sound system plus two CDJ-3000 players and a DJM-A9 mixer. We deliver, connect and tune everything before you play.</p><button type="button" class="inspect" data-view="booth"><svg><use href="#cube"/></svg>Inspect DJ booth</button></div>
           <div class="cost"><s>$1,300</s><b>$650</b><small>/ night</small></div>
           <a class="card-cta btn glass" href="#book" data-choice="full" data-package="Full PA + DJ" aria-label="Choose Full PA + DJ booth">Select <svg><use href="#up-right"/></svg></a>
         </article>
@@ -96,7 +103,16 @@
       </div>
     </section>
     <section class="split systems" id="a-la-carte">
-      <div class="photo"><img src="assets/timber.webp?v=ts3" alt="The curved braces inside a Planetary Sound bass cabinet" loading="lazy"></div>
+      <div class="gear-gallery">
+        <div class="switch" role="group" aria-label="Individual equipment">
+          <button type="button" data-gear="player" aria-pressed="true">CDJ-3000</button>
+          <button type="button" data-gear="console" aria-pressed="false">DJM-A9</button>
+        </div>
+        <button class="gear-photo" data-view="player" aria-label="Inspect CDJ-3000 in 3D">
+          <img src="assets/player.webp?v=dj1" width="1500" height="1500" loading="lazy" alt="Pioneer DJ CDJ-3000 player">
+        </button>
+        <button type="button" class="btn glass gear-open" data-view="player"><svg><use href="#cube"/></svg>Inspect CDJ-3000</button>
+      </div>
       <div class="copy">
         <p class="tag">À la carte</p>
         <h2>Individual gear<span>.</span></h2>
@@ -238,10 +254,25 @@
     <div class="viewer-top"><h2 id="viewer-title">Speaker towers</h2>
       <button class="close ring" aria-label="Close viewer"><svg><use href="#plus"/></svg></button>
     </div>
-    <div id="scene"><p role="status">Loading model…</p></div>
+    <div class="model-select switch" role="group" aria-label="Inspect equipment">
+      <button type="button" data-device="booth">DJ booth</button>
+      <button type="button" data-device="player">CDJ-3000</button>
+      <button type="button" data-device="console">DJM-A9</button>
+      <button type="button" data-device="pa">Speakers</button>
+    </div>
+    <div id="scene">
+      <div id="players" class="viewport"></div>
+      <div id="speakers" class="viewport" hidden></div>
+      <p role="status" class="viewer-loading">Loading model…</p>
+    </div>
     <div class="tools">
       <p id="hint">Drag to rotate. Pinch or scroll to zoom.</p>
-      <div class="actions"><button class="btn dark separate" aria-pressed="false">Explode</button><button class="btn glass solo" aria-pressed="false">Subwoofer</button><button class="btn glass reset">Reset view</button></div>
+      <div class="actions deck-tools">
+        <button class="btn dark" data-angle="top">Top view</button>
+        <button class="btn glass" data-angle="rear">Rear view</button>
+        <button class="btn glass" data-angle="reset">Reset view</button>
+      </div>
+      <div class="actions pa-tools"><button class="btn dark separate" aria-pressed="false">Explode</button><button class="btn glass solo" aria-pressed="false">Subwoofer</button><button class="btn glass reset">Reset view</button></div>
     </div>
   </dialog>
 </body>

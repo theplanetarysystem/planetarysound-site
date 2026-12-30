@@ -3,7 +3,6 @@ const $$ = s => Array.from(document.querySelectorAll(s))
 const header = $('.mast'), menu = $('.menu'), dialog = $('#viewer')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let model, api, buffer
-const progress = 0
 const form = $('form')
 const parts = $('.pieces')
 const estimate = $('.estimate')
@@ -35,7 +34,7 @@ rate()
 
 // The same Blood oscillator that drives the main site's wave draws the radial trace.
 const canvas = $('#halo'), context = canvas.getContext('2d')
-const hero = $('.rental-hero'), image = $('.stage-art img')
+const hero = $('.rental-hero'), image = $('.hero-model')
 const samples = 241
 let raf = 0, previous = -1, lastSize = 0
 function paint(){
@@ -43,7 +42,7 @@ function paint(){
   header.classList.toggle('past',scrollY>20)
   if(scrollY>hero.offsetHeight || !context) return
   const t = reduced.matches ? 0 : scrollY/hero.offsetHeight
-  image.style.marginTop = Math.round(t*hero.offsetHeight*.15)+'px'
+  image.style.marginTop = Math.round(t*hero.offsetHeight*.075)+'px'
   const size = Math.min(2048,Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio)))
   if(!size || (previous===t && lastSize===size)) return
   if(canvas.width!==size) canvas.width=canvas.height=size
@@ -120,29 +119,93 @@ dialog.addEventListener('click',e=>{
   const b=dialog.getBoundingClientRect()
   if(e.target===dialog && (e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)) dialog.close()
 })
-let loadViewer
-function fallback(){
-  $('.solo').hidden=true
-  const image = new Image()
-  $('#scene').replaceChildren(image)
-  $('#hint').textContent='Still views available on this device.'
-  function set(expanded){
-    image.src='assets/stack/'+(expanded?60:0)+'.webp?v=ts3'
-    image.alt=expanded?'Separated speaker cabinets':'Two assembled speaker towers'
-    setButton(expanded)
-  }
-  $('.separate').onclick=()=>set($('.separate').getAttribute('aria-pressed')!=='true')
-  $('.reset').onclick=()=>set(false)
-  return {show:set}
+const names={booth:'DJ booth',player:'CDJ-3000',console:'DJM-A9',pa:'Speaker towers'}
+let featured='booth', chosen, pending=0
+const setActive=(selector,value)=>{for(const el of $$(selector))el.setAttribute('aria-pressed',el.getAttribute(selector.slice(1,-1))===value)}
+for(const el of $$('[data-hero]'))el.onclick=()=>{
+  featured=el.dataset.hero
+  setActive('[data-hero]',featured)
+  $('.stage-art').dataset.product=featured
+  $('.pa-art').hidden=featured!=='pa'
+  $('.booth-art').hidden=featured==='pa'
+  $('.hero-model').setAttribute('aria-label','View '+names[featured]+' in 3D')
 }
+for(const el of $$('[data-gear]'))el.onclick=()=>{
+  const id=el.dataset.gear
+  setActive('[data-gear]',id)
+  const pic=$('.gear-photo img')
+  pic.src='assets/'+id+'.webp?v=dj1'
+  pic.alt='Pioneer DJ '+names[id]
+  $('.gear-photo').setAttribute('aria-label','Inspect '+names[id]+' in 3D')
+  $('.gear-photo').dataset.view=$('.gear-open').dataset.view=id
+  $('.gear-open').lastChild.nodeValue='Inspect '+names[id]
+}
+
+const viewers={}
 function setButton(expanded){
   $('.separate').textContent=expanded?'Assemble':'Explode'
   $('.separate').setAttribute('aria-pressed',expanded)
 }
-for(const button of $$('.view'))button.onclick=async()=>{
-  dialog.showModal()
-  loadViewer ??= import('./assets/viewer.js?v=ts3').then(mod=>mod.create($('#scene'),$('.separate'),$('.reset'),setButton,api,'assets/stack.glb?v=ts3')).catch(fallback)
-  model=await loadViewer
-  if(dialog.open) model.show(progress>=.385)
+function fallback(pa){
+  const image=new Image()
+  const host=pa?$('#speakers'):$('#players')
+  host.replaceChildren(image)
+  function show(id){
+    image.src=pa?'assets/stack/0.webp?v=ts3':'assets/'+id+'.webp?v=dj1'
+    image.alt=names[id]
+    if(pa){
+      $('.solo').hidden=true
+      setButton(false)
+      $('.separate').onclick=()=>{
+        const expand=$('.separate').getAttribute('aria-pressed')!=='true'
+        image.src='assets/stack/'+(expand?60:0)+'.webp?v=ts3'
+        setButton(expand)
+      }
+      $('.reset').onclick=()=>show('pa')
+    }else{
+      $('[data-angle=rear]').hidden=true
+      $('[data-angle=top]').hidden=id!=='booth'
+      $('.deck-tools').hidden=id!=='booth'
+    }
+  }
+  return {still:true,show,preset(view){image.src='assets/'+(view==='top'?'overhead':chosen)+'.webp?v=dj1'}}
 }
-dialog.onclose=()=>model?.stop?.()
+async function inspect(id){
+  const pa=id==='pa', key=pa?'pa':'dj', ticket=++pending
+  chosen=id
+  model?.stop?.()
+  model=null
+  $('#viewer-title').textContent=names[id]
+  setActive('[data-device]',id)
+  if(!dialog.open)dialog.showModal()
+  $('#players').hidden=$('#speakers').hidden=true
+  $('.viewer-loading').hidden=false
+  $('.pa-tools').hidden=!pa
+  $('.deck-tools').hidden=pa
+  $('.tools').style.visibility='hidden'
+  viewers[key]??=import('./assets/gear-viewer.js?v=dj1').then(mod=>pa?
+    mod.create($('#speakers'),$('.separate'),$('.reset'),setButton,api,'assets/stack.glb?v=ts3'):
+    mod.createBooth($('#players'))).catch(()=>fallback(pa))
+  const result=await viewers[key]
+  if(!dialog.open||ticket!==pending)return
+  model=result
+  $('.viewer-loading').hidden=true
+  $('.tools').style.visibility=''
+  $(pa?'#speakers':'#players').hidden=false
+  $('#hint').textContent=model.still?'Still views available on this device.':'Drag to rotate. Pinch or scroll to zoom.'
+  model.show(pa?false:id)
+}
+for(const el of $$('[data-device], [data-view], .hero-model, .view'))el.onclick=()=>inspect(el.dataset.device||el.dataset.view||featured)
+for(const el of $$('[data-angle]'))el.onclick=()=>model?.preset?.(el.dataset.angle)
+const featuredLinks={'#dj-booth':'booth','#cdj-3000':'player','#djm-a9':'console','#speakers-3d':'pa'}
+function openDirectView(){
+  const device=featuredLinks[location.hash]
+  if(device)inspect(device)
+}
+dialog.onclose=()=>{
+  pending++
+  model?.stop?.()
+  if(featuredLinks[location.hash])history.replaceState(history.state,'',location.pathname+location.search)
+}
+window.addEventListener('hashchange',openDirectView)
+openDirectView()
