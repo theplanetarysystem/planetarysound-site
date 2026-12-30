@@ -134,7 +134,7 @@ for(const el of $$('[data-gear]'))el.onclick=()=>{
   const id=el.dataset.gear
   setActive('[data-gear]',id)
   const pic=$('.gear-photo img')
-  pic.src='assets/'+id+'.webp?v=dj2'
+  pic.src='assets/'+id+'.webp?v=e03544b'
   pic.alt='Pioneer DJ '+names[id]
   $('.gear-photo').setAttribute('aria-label','Inspect '+names[id]+' in 3D')
   $('.gear-photo').dataset.view=$('.gear-open').dataset.view=id
@@ -151,7 +151,7 @@ function fallback(pa){
   const host=pa?$('#speakers'):$('#players')
   host.replaceChildren(image)
   function show(id){
-    image.src=pa?'assets/stack/0.webp?v=ts3':'assets/'+id+'.webp?v=dj2'
+    image.src=pa?'assets/stack/0.webp?v=ts3':'assets/'+id+'.webp?v=e03544b'
     image.alt=names[id]
     if(pa){
       $('.solo').hidden=true
@@ -168,7 +168,7 @@ function fallback(pa){
       $('.deck-tools').hidden=id!=='booth'
     }
   }
-  return {still:true,show,preset(view){image.src='assets/'+(view==='top'?'overhead':chosen)+'.webp?v=dj2'}}
+  return {still:true,show,preset(view){image.src='assets/'+(view==='top'?'overhead':chosen)+'.webp?v=e03544b'}}
 }
 async function inspect(id){
   const pa=id==='pa', key=pa?'pa':'dj', ticket=++pending
@@ -183,7 +183,7 @@ async function inspect(id){
   $('.pa-tools').hidden=!pa
   $('.deck-tools').hidden=pa
   $('.tools').style.visibility='hidden'
-  viewers[key]??=import('./assets/gear-viewer.js?v=dj2').then(mod=>pa?
+  viewers[key]??=import('./assets/gear-viewer.js?v=e03544b').then(mod=>pa?
     mod.create($('#speakers'),$('.separate'),$('.reset'),setButton,api,'assets/stack.glb?v=ts3'):
     mod.createBooth($('#players'))).catch(()=>fallback(pa))
   const result=await viewers[key]
