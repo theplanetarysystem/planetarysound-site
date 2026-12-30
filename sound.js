@@ -43,7 +43,7 @@ function requestFrame(i){
   frames.set(i,img)
   img.decoding = 'async'
   img.onload = () => { if(Math.abs(frame - i) <= Math.abs(frame-current)) schedule() }
-  img.src = 'assets/stack/'+i+'.webp?v=can355'
+  img.src = 'assets/stack/'+i+'.webp?v=e1cb6c1'
   return img
 }
 function preload(){
@@ -205,7 +205,7 @@ function fallback(){
   $('#scene').replaceChildren(image)
   $('#hint').textContent='Still views available on this device.'
   function set(expanded){
-    image.src='assets/stack/'+(expanded?60:0)+'.webp?v=can355'
+    image.src='assets/stack/'+(expanded?60:0)+'.webp?v=e1cb6c1'
     image.alt=(expanded?'Separated speaker cabinets':'Two assembled speaker towers')+' with a 12 fl oz soda can for scale on the left subwoofer'
     setButton(expanded)
   }
