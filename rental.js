@@ -18,7 +18,7 @@ function rate(){
   if (!pkg) {estimate.textContent='';return}
   const count = name => Math.max(0,form.elements[name].valueAsNumber || 0)
   const amount = custom ? count('players')*100+count('mixers')*50 : prices[pkg.id]
-  estimate.textContent = amount ? '$'+amount.toLocaleString('en-US')+' per night before extras' : 'We’ll quote your event individually.'
+  estimate.textContent = amount ? '$'+amount.toLocaleString('en-US')+' per night before extras' : 'Weâ€™ll quote your event individually.'
 }
 for(const link of $$('[data-choice]')){
   link.addEventListener('click',()=>{
@@ -42,7 +42,7 @@ function paint(){
   header.classList.toggle('past',scrollY>20)
   if(scrollY>hero.offsetHeight || !context) return
   const t = reduced.matches ? 0 : scrollY/hero.offsetHeight
-  image.style.marginTop = Math.round(t*hero.offsetHeight*.075)+'px'
+  image.style.marginTop = Math.round(t*image.clientHeight*(featured==='full' ? .035 : .075))+'px'
   const size = Math.min(2048,Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio)))
   if(!size || (previous===t && lastSize===size)) return
   if(canvas.width!==size) canvas.width=canvas.height=size
@@ -119,15 +119,17 @@ dialog.addEventListener('click',e=>{
   const b=dialog.getBoundingClientRect()
   if(e.target===dialog && (e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)) dialog.close()
 })
-const names={booth:'DJ booth',player:'CDJ-3000',console:'DJM-A9',pa:'Speaker towers'}
-let featured='booth', chosen, pending=0
+const names={full:'Full setup',booth:'DJ booth',player:'CDJ-3000',console:'DJM-A9',pa:'Speaker towers'}
+let featured='full', chosen, pending=0
 const setActive=(selector,value)=>{for(const el of $$(selector))el.setAttribute('aria-pressed',el.getAttribute(selector.slice(1,-1))===value)}
 for(const el of $$('[data-hero]'))el.onclick=()=>{
   featured=el.dataset.hero
+  schedule()
   setActive('[data-hero]',featured)
   $('.stage-art').dataset.product=featured
   $('.pa-art').hidden=featured!=='pa'
-  $('.booth-art').hidden=featured==='pa'
+  $('.booth-art').hidden=featured!=='booth'
+  $('.full-art').hidden=featured!=='full'
   $('.hero-model').setAttribute('aria-label','View '+names[featured]+' in 3D')
 }
 for(const el of $$('[data-gear]'))el.onclick=()=>{
@@ -151,7 +153,7 @@ function fallback(pa){
   const host=pa?$('#speakers'):$('#players')
   host.replaceChildren(image)
   function show(id){
-    image.src=pa?'assets/stack/0.webp?v=can355':'assets/'+id+'.webp?v=e03544b'
+    image.src=id==='full'?'assets/full-rental.webp':pa?'assets/stack/0.webp?v=can355':'assets/'+id+'.webp?v=e03544b'
     image.alt=pa?'Speaker towers with a 12 fl oz soda can for scale on the left subwoofer':names[id]
     if(pa){
       $('.solo').hidden=true
@@ -183,21 +185,33 @@ async function inspect(id){
   $('.pa-tools').hidden=!pa
   $('.deck-tools').hidden=pa
   $('.tools').style.visibility='hidden'
-  viewers[key]??=import('./assets/gear-viewer.js?v=e03544b').then(mod=>pa?
+  viewers[key]??=import('./assets/gear-viewer.js?v=rig1').then(mod=>pa?
     mod.create($('#speakers'),$('.separate'),$('.reset'),setButton,api,'assets/stack.glb?v=can355'):
     mod.createBooth($('#players'))).catch(()=>fallback(pa))
-  const result=await viewers[key]
+  let result=await viewers[key]
+  if(id==='full' && !result.still){
+    try{await result.prepareFull()}
+    catch{
+      if(!dialog.open||ticket!==pending)return
+      result=fallback(false)
+      delete viewers.dj
+    }
+  }
   if(!dialog.open||ticket!==pending)return
   model=result
   $('.viewer-loading').hidden=true
   $('.tools').style.visibility=''
   $(pa?'#speakers':'#players').hidden=false
   $('#hint').textContent=model.still?'Still views available on this device.':'Drag to rotate. Pinch or scroll to zoom.'
+  if(!pa && !model.still){
+    $('[data-angle=rear]').hidden=false
+    $('[data-angle=top]').hidden=false
+  }
   model.show(pa?false:id)
 }
 for(const el of $$('[data-device], [data-view], .hero-model, .view'))el.onclick=()=>inspect(el.dataset.device||el.dataset.view||featured)
 for(const el of $$('[data-angle]'))el.onclick=()=>model?.preset?.(el.dataset.angle)
-const featuredLinks={'#dj-booth':'booth','#cdj-3000':'player','#djm-a9':'console','#speakers-3d':'pa'}
+const featuredLinks={'#full-setup':'full','#dj-booth':'booth','#cdj-3000':'player','#djm-a9':'console','#speakers-3d':'pa'}
 function openDirectView(){
   const device=featuredLinks[location.hash]
   if(device)inspect(device)

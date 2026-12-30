@@ -11,19 +11,19 @@
   <meta property="og:description" content="Rent a Pioneer DJ booth, full PA or both on the Florida Gulf Coast. Compare nightly rates and check your date. Delivery, setup, tuning and teardown included in the region." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rental.planetarysound.com/" />
-  <meta property="og:image" content="https://planetarysound.com/assets/share.jpg?v=can355" />
+  <meta property="og:image" content="https://planetarysound.com/assets/full-share.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="apple-touch-icon" href="assets/logo.png" />
 
   <link rel="preload" href="assets/manrope.woff2?v=ts3" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/booth.webp?v=e03544b" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/full-rental.webp" as="image" fetchpriority="high">
   <script src="theme.js?v=ts4"></script>
   <link rel="stylesheet" href="sound.css?v=ts3">
   <link rel="canonical" href="https://rental.planetarysound.com/">
-  <link rel="stylesheet" href="rental.css?v=dj2">
-  <script type="module" src="rental.js?v=can355js"></script>
+  <link rel="stylesheet" href="rental.css?v=rig1">
+  <script type="module" src="rental.js?v=rig1"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -47,14 +47,16 @@
   </header>
   <main>
     <section class="rental-hero">
-      <div class="stage-art" data-product="booth">
+      <div class="stage-art" data-product="full">
         <canvas id="halo" aria-hidden="true"></canvas>
-        <button class="hero-model" type="button" aria-label="View DJ booth in 3D">
-          <img class="booth-art" src="assets/booth.webp?v=e03544b" fetchpriority="high" width="2500" height="1640" alt="Two Pioneer CDJ-3000s flanking a DJM-A9 mixer">
+        <button class="hero-model" type="button" aria-label="View full setup in 3D">
+          <img class="full-art" src="assets/full-rental.webp" fetchpriority="high" width="2400" height="2040" alt="Two Planetary speaker towers, one on each side of a DJ booth with two CDJ-3000 players and a central DJM-A9 mixer">
+          <img hidden class="booth-art" src="assets/booth.webp?v=e03544b" loading="lazy" width="2500" height="1640" alt="Two Pioneer CDJ-3000s flanking a DJM-A9 mixer">
           <img hidden class="pa-art" src="assets/driver.webp?v=eb36c6f" loading="lazy" width="1500" height="1580" alt="Planetary midrange speakers">
         </button>
         <div class="switch hero-select" role="group" aria-label="Featured equipment">
-          <button type="button" data-hero="booth" aria-pressed="true">DJ booth</button>
+          <button type="button" data-hero="full" aria-pressed="true">Full setup</button>
+          <button type="button" data-hero="booth" aria-pressed="false">DJ booth</button>
           <button type="button" data-hero="pa" aria-pressed="false">Speakers</button>
         </div>
       </div>
@@ -91,7 +93,7 @@
           <a class="card-cta btn glass" href="#book" data-choice="sound" data-package="Sound System" aria-label="Choose Sound system">Select <svg><use href="#up-right"/></svg></a>
         </article>
         <article>
-          <div class="name"><h3>Full PA + DJ booth</h3><p>The complete sound system plus two CDJ-3000 players and a DJM-A9 mixer. We deliver, connect and tune everything before you play.</p><button type="button" class="inspect" data-view="booth"><svg><use href="#cube"/></svg>Inspect DJ booth</button></div>
+          <div class="name"><h3>Full PA + DJ booth</h3><p>The complete sound system plus two CDJ-3000 players and a DJM-A9 mixer. We deliver, connect and tune everything before you play.</p><button type="button" class="inspect" data-view="full"><svg><use href="#cube"/></svg>Inspect full setup</button></div>
           <div class="cost"><s>$1,300</s><b>$650</b><small>/ night</small></div>
           <a class="card-cta btn glass" href="#book" data-choice="full" data-package="Full PA + DJ" aria-label="Choose Full PA + DJ booth">Select <svg><use href="#up-right"/></svg></a>
         </article>
@@ -255,6 +257,7 @@
       <button class="close ring" aria-label="Close viewer"><svg><use href="#plus"/></svg></button>
     </div>
     <div class="model-select switch" role="group" aria-label="Inspect equipment">
+      <button type="button" data-device="full">Full setup</button>
       <button type="button" data-device="booth">DJ booth</button>
       <button type="button" data-device="player">CDJ-3000</button>
       <button type="button" data-device="console">DJM-A9</button>
