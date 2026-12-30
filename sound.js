@@ -111,13 +111,15 @@ function drawField(travel){
   const w = Math.round(width*ratio), h = Math.round(height*ratio)
   if(field.width !== w || field.height !== h){ field.width=w;field.height=h }
   pen.clearRect(0,0,w,h)
+  const night = document.documentElement.dataset.theme === 'dark'
   const lines = compact.matches ? 36 : 62
   pen.lineWidth = ratio * (compact.matches ? .68 : .88)
   const points = new Float64Array(api.memory.buffer,buffer,count)
   for(let i=0;i<lines;i++){
     const u = i/(lines-1)
     api.ps_wave(buffer,count,u,waveShift,travel)
-    pen.strokeStyle = 'rgba(35,79,255,'+(.25+.46*Math.sin(u*Math.PI))+')'
+    const rgb = night ? [75+Math.round(57*u),121+Math.round(87*u),255] : [35,79,255]
+    pen.strokeStyle = 'rgba('+rgb.join(',')+','+(.25+.46*Math.sin(u*Math.PI))+')'
     pen.beginPath()
     for(let j=0;j<count;j++) pen.lineTo(j*w/(count-1),points[j]*h)
     pen.stroke()
@@ -166,7 +168,7 @@ function paint(now){
 }
 function schedule(){if(!pending){pending=true;requestAnimationFrame(paint)}}
 window.addEventListener('scroll',schedule,{passive:true})
-window.addEventListener('resize',()=>{lastWidth=0;schedule()})
+for (const event of ['resize','palettechange']) window.addEventListener(event,()=>{lastWidth=0;schedule()})
 reduced.addEventListener('change',()=>{waveTarget=waveShift=0;schedule()})
 studio.addEventListener('pointermove',e=>{
   if(!reduced.matches && e.pointerType==='mouse'){

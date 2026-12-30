@@ -19,6 +19,7 @@
 
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/stack/0.webp" as="image" fetchpriority="high">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="sound.css">
   <script type="module" src="sound.js"></script>
 </head>
@@ -35,6 +36,10 @@
     <nav id="nav" aria-label="Main">
       <a href="#systems">Systems</a><a href="#process">Process</a><a href="https://rental.planetarysound.com/">Rentals <svg><use href="#up-right"/></svg></a>
     </nav>
+    <button hidden type="button" class="theme" aria-label="Switch to night mode">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+    </button>
     <a href="#contact" class="btn dark">Request a build <svg><use href="#up-right"/></svg></a>
     <button type="button" class="menu" aria-controls="nav" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </header>
