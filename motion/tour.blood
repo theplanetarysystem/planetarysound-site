@@ -1,0 +1,82 @@
+namespace planetary
+
+priv fn unit(t: f64) -> f64 {
+    if t <= 0.0 { return 0.0 }
+    if t >= 1.0 { return 1.0 }
+    t
+}
+
+priv fn ease(t: f64) -> f64 {
+    let u = unit(t)
+    u * u * (3.0 - 2.0 * u)
+}
+
+// Camera travel, copy crossfade, model offset and scroll cue.
+// The native scroll position remains the single source of truth.
+@export("ps_tour")
+pub fn tour(mut state: [f64], scroll: f64, reduced: i32) {
+    if state.len() < 6 { return }
+    let p = unit(scroll)
+    let travel = p * 0.35 + 0.65 * ease(p)
+    let change = ease((p - 0.20) / 0.37)
+    if reduced != 0 {
+        travel = if p < 0.5 { 0.0 } else { 1.0 }
+        change = travel
+    }
+    state[0] = travel * 60.0
+    state[1] = unit(1.0 - change * 2.0)
+    state[2] = unit(change * 2.0 - 1.0)
+    state[3] = if reduced == 0 { change * 32.0 } else { 0.0 }
+    state[4] = 1.0 - 0.80 * ease(p)
+    state[5] = ease((p - 0.63) / 0.37)
+}
+
+// A periodic parabolic oscillator with a correction for the peaks.
+// Phase is in half turns, limited to a few periods by the host.
+priv fn oscillator(phase: f64) -> f64 {
+    let a = phase
+    for _ in 0..9 {
+        if a > 1.0 { a = a - 2.0 }
+        else if a < -1.0 { a = a + 2.0 }
+        else { break }
+    }
+    let mag = if a < 0.0 { -a } else { a }
+    let y = 4.0 * a * (1.0 - mag)
+    let absolute = if y < 0.0 { -y } else { y }
+    y * (0.775 + 0.225 * absolute)
+}
+
+// Return one ribbon of the acoustic field in normalized canvas coordinates.
+@export("ps_wave")
+pub fn wave(mut points: [f64], strand: f64, time: f64, travel: f64) {
+    if points.len() < 2 { return }
+    let v = 2.0 * unit(strand) - 1.0
+    let phase = time + travel * 0.58
+    let stride = 1.0 / (points.len() - 1).to_f64()
+    let x = 0.0
+    for i in 0..points.len() {
+        let spread = 0.19 + 0.09 * oscillator(x * 3.0 - phase)
+        let carrier = oscillator(4.7 * x + v * 0.48 - 0.51 + phase)
+        let overtone = oscillator(x * 7.2 - v * 0.32 + 0.6 - phase)
+        let envelope = 0.56 + 0.44 * ease(x * 2.6)
+        points[i] = 0.52 + envelope * (spread * carrier + 0.066 * overtone + v * 0.119)
+        x = x + stride
+    }
+}
+
+// Reversible, eased separation of each group in the interactive model.
+@export("ps_separate")
+pub fn separate(group: i32, amount: f64) -> f64 {
+    let delay = if group == 0 { 0.17 } else if group == 1 { 0.09 } else { 0.0 }
+    ease((amount - delay) / (1.0 - delay))
+}
+
+// Short time-based follow for coarse mouse wheels and touch flicks.
+@export("ps_follow")
+pub fn follow(previous: f64, target: f64, millis: f64) -> f64 {
+    let gap = target - previous
+    if gap * gap < 0.000002 || millis >= 120.0 { return target }
+    let t = unit(millis / 120.0)
+    let tail = 1.0 - t
+    previous + gap * (1.0 - tail * tail * tail)
+}
