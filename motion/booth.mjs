@@ -5,7 +5,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 export { create } from './viewer.mjs'
 
 export async function createBooth(host){
-  const {scene:rig}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('assets/booth.glb?v=dj1')
+  const {scene:rig}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('assets/booth.glb?v=dj2')
   const scene=new Scene(), camera=new PerspectiveCamera(33,1,.006,10)
   const gl=new WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
   gl.outputColorSpace=SRGBColorSpace
@@ -53,7 +53,7 @@ export async function createBooth(host){
     box.getCenter(center)
     const up=view==='top', rear=view==='rear'
     const wide=device==='booth'
-    const eye=up ? new Vector3(0,1,.0001) : rear ? new Vector3(-.04,.19,-1) : wide ? new Vector3(.22,1.62,1) : new Vector3(.35,1.8,1)
+    const eye=up ? new Vector3(0,1,.0001) : rear ? new Vector3(0,.065,-1) : wide ? new Vector3(.22,1.62,1) : new Vector3(.35,1.8,1)
     eye.normalize()
     const right=new Vector3().crossVectors(camera.up,eye).normalize()
     const vertical=new Vector3().crossVectors(eye,right)
