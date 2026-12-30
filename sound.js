@@ -43,7 +43,7 @@ function requestFrame(i){
   frames.set(i,img)
   img.decoding = 'async'
   img.onload = () => { if(Math.abs(frame - i) <= Math.abs(frame-current)) schedule() }
-  img.src = 'assets/stack/'+i+'.webp'
+  img.src = 'assets/stack/'+i+'.webp?v=ts3'
   return img
 }
 function preload(){
@@ -179,7 +179,7 @@ studio.addEventListener('pointermove',e=>{
 studio.addEventListener('pointerleave',()=>{waveTarget=0;schedule()})
 schedule()
 async function start(){
-  const bytes=await (await fetch('assets/tour.wasm')).arrayBuffer()
+  const bytes=await (await fetch('assets/tour.wasm?v=ts3')).arrayBuffer()
   const {instance}=await WebAssembly.instantiate(bytes)
   api=instance.exports
   api.__wasm_call_ctors?.()
@@ -205,7 +205,7 @@ function fallback(){
   $('#scene').replaceChildren(image)
   $('#hint').textContent='Still views available on this device.'
   function set(expanded){
-    image.src='assets/stack/'+(expanded?60:0)+'.webp'
+    image.src='assets/stack/'+(expanded?60:0)+'.webp?v=ts3'
     image.alt=expanded?'Separated speaker cabinets':'Two assembled speaker towers'
     setButton(expanded)
   }
@@ -219,7 +219,7 @@ function setButton(expanded){
 }
 for(const button of $$('.view'))button.onclick=async()=>{
   dialog.showModal()
-  loadViewer ??= import('./assets/viewer.js').then(mod=>mod.create($('#scene'),$('.separate'),$('.reset'),setButton,api)).catch(fallback)
+  loadViewer ??= import('./assets/viewer.js?v=ts3').then(mod=>mod.create($('#scene'),$('.separate'),$('.reset'),setButton,api,'assets/stack.glb?v=ts3')).catch(fallback)
   model=await loadViewer
   if(dialog.open) model.show(progress>=.385)
 }

@@ -1,5 +1,5 @@
-@font-face{font-family:Manrope;src:url(assets/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:Space;src:url(assets/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/manrope.woff2?v=ts3) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Space;src:url(assets/space-grotesk.woff2?v=ts3) format("woff2");font-weight:300 700;font-display:swap}
 :root{--ink:#10131a;--blue:#204ff6;--paper:#f2f4f8;--line:#cbd0d8;--muted:#475063;--pad:max(5.6vw,(100vw - 1680px)/2);--bar:clamp(78px,10.4svh,104px);--vh:max(650px,100svh);--travel:125svh}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
@@ -16,7 +16,7 @@ button,a,summary{touch-action:manipulation}
 .mast{position:fixed;inset:0 0 auto;height:var(--bar);z-index:5;transition:background .3s}
 .mast.past,.mast.expanded{background:rgb(246 248 251/.94);backdrop-filter:blur(18px);box-shadow:0 1px 0 #0001}
 .brand{font:700 clamp(25px,2.05vw,36px)/1 Space,sans-serif;letter-spacing:-.055em;gap:.34em}
-.mark{display:block;width:1.83em;height:1.32em;background:url(assets/orbit.png) no-repeat center top/100% auto}
+.mark{display:block;width:1.83em;height:1.32em;background:url(assets/orbit.png?v=ts3) no-repeat center top/100% auto}
 nav{display:flex;gap:clamp(35px,3.6vw,76px);position:absolute;left:50%;transform:translateX(-50%)}
 nav a,footer a,.scroll{font-size:15px;font-weight:700;letter-spacing:-.025em}
 nav a{padding:12px 0;gap:.3em}
